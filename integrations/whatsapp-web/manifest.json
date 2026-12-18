@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Advocate 360 WhatsApp Web Import",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:3000/*"],
+  "action": { "default_popup": "settings.html" },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://web.whatsapp.com/*"],
+    "js": ["capture.js"]
+  }]
+}

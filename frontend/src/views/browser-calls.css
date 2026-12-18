@@ -1,0 +1,87 @@
+.client-call { min-height: 100svh; display: grid; place-items: center; padding: 12px; background: #eef2f7; }
+.client-call-panel { width: min(460px, 100%); padding: 16px; }
+.client-call-panel :is(h1, h2) { margin: 0 0 10px; }
+.portal-client-call { margin-bottom: 12px; }
+.portal-client-call .client-call-panel { width: 100%; padding: 12px; }
+.portal-client-call .client-call-panel form { max-width: 560px; }
+.portal-client-call .client-call-panel label, .portal-client-call .client-call-panel input { font-size: 1rem; }
+.case-call-dialog { width: min(520px, calc(100% - 24px)); }
+.case-call-dialog .exotel-cloud-consent { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.case-call-dialog .exotel-cloud-consent input { margin: 0; min-height: 0; }
+.call-shared-files { margin-top: 8px; padding: 8px 10px; border: 1px solid #dce1e8; border-radius: 8px; }
+.call-shared-files h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+.call-shared-files form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.call-shared-files input { display: block; max-width: 100%; }
+.call-shared-files p, .call-shared-files ul { margin: 5px 0 0; }
+.call-shared-files ul { padding: 0; list-style: none; }
+.call-shared-files li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; overflow-wrap: anywhere; }
+.client-call-panel form { display: grid; gap: 8px; }
+.client-call-panel label { margin: 0; font-size: 0.875rem; }
+.client-call-panel input { display: block; min-height: 36px; margin-top: 4px; font-size: 0.9375rem; }
+.client-call-panel .call-consent { display: flex; align-items: center; gap: 7px; }
+.client-call-panel .call-consent input { width: 16px; height: 16px; min-height: 0; margin: 0; flex: 0 0 auto; }
+.advocate-calls { margin-top: 10px; }
+.incoming-call-panel { position: fixed; z-index: 20; right: 16px; bottom: 16px; width: min(410px, calc(100vw - 24px)); padding: 12px 14px; border-radius: 16px; background: #182433; color: #f8fafc; box-shadow: 0 12px 28px #0c182940; }
+.incoming-call-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.incoming-call-header h2 { color: #fff; font-size: clamp(1rem, calc(4vw * var(--app-text-scale, 1)), 1.375rem); }
+.incoming-count { border-radius: 999px; padding: 3px 8px; background: #d6cdfa; color: #302071; font-size: 0.75rem; font-weight: 750; white-space: nowrap; }
+.queue-toggle { margin-left: auto; width: 28px; min-height: 28px; border: 1px solid #a6b3c3; border-radius: 7px; background: transparent; color: white; font-size: 1.25rem; line-height: 1; }
+.queue-sound { display: grid; place-items: center; padding: 0; }
+.queue-sound + .queue-toggle { margin-left: 0; }
+.incoming-call-list { list-style: none; margin: 6px 0 0; padding: 0 3px 0 0; max-height: min(48dvh, 310px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #8190a4 #182433; }
+.incoming-call-list li { display: grid; grid-template-columns: 43px minmax(0, 1fr) 38px 38px; align-items: center; gap: 7px; padding: 8px 0; border-bottom: 1px solid #4b596b; }
+.caller-initials { display: grid; width: 39px; height: 39px; place-items: center; background: #a397d2; border-radius: 50%; color: #171333; font-size: 0.9375rem; font-weight: 800; }
+.call-contact { position: relative; min-width: 0; padding-left: 9px; border-left: 1px solid #70809a; overflow-wrap: anywhere; cursor: help; }
+.caller-wait { display: block; margin-top: 3px; color: #ded3ff; font-size: 0.8125rem; }
+.incoming-call-panel .caller-new { margin-top: 2px; color: #d5e1ed; }
+.call-case-tip { display: none; margin-top: 5px; padding: 8px; border: 1px solid #70809a; border-radius: 7px; background: #243950; color: white; font-size: 0.8125rem; }
+.call-contact:hover .call-case-tip, .call-contact:focus .call-case-tip { display: grid; gap: 6px; }
+.queue-action { display: grid; min-height: 34px; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 9px; }
+.queue-answer { background: #18833d; color: #fff; }
+.queue-decline { border-color: #ff646d; background: transparent; color: #ff747c; }
+.queue-action:disabled { opacity: .55; cursor: not-allowed; }
+.incoming-call-footer { display: flex; align-items: center; gap: 7px; padding-top: 8px; color: #f1f4fa; font-size: 0.8125rem; }
+.incoming-call-panel p { margin: 6px 0; font-size: 0.8125rem; }
+.call-history { margin-top: 10px; }
+.call-history audio { display: block; height: 32px; width: min(220px, 100%); }
+.call-transcript-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.call-transcript-tools { display: grid; gap: 4px; margin-top: 4px; justify-items: start; }
+.call-translation-form { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.call-translation-form input { max-width: 140px; }
+.consultation { display: grid; grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr); gap: 12px; align-items: stretch; }
+.consultation-caller { display: flex; flex-direction: column; padding: 16px; background: #182433; color: #f8fafc; border-radius: 14px; text-align: center; }
+.consultation-person { flex: 1; display: grid; justify-items: center; align-content: center; gap: 7px; min-height: 235px; overflow-wrap: anywhere; }
+.consultation-person .caller-initials { width: 94px; height: 94px; font-size: 2.25rem; color: white; background: #8a7bbb; }
+.consultation-person h2, .consultation-person p { margin: 0; color: inherit; }
+.consultation-person .consultation-duration { color: #ded3ff; font-weight: 700; }
+.consultation-recording::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: #fa777d; }
+.consultation-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; border-top: 1px solid #526176; padding-top: 10px; }
+.consultation-controls button { display: grid; justify-items: center; align-content: center; gap: 4px; padding: 6px 3px; border: 1px solid #738195; border-radius: 8px; background: #2b3b50; color: white; font-size: 0.75rem; }
+.consultation-controls button[aria-pressed="true"], .consultation-controls button[aria-expanded="true"] { background: #52507d; }
+.consultation-controls .consultation-end { background: #b92e3b; border-color: #b92e3b; }
+.consultation-volume { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 8px; color: inherit; }
+.consultation-volume input { width: min(120px, 50%); }
+.consultation-case { padding: 14px; min-width: 0; }
+.consultation-case h2 { margin: 0 0 10px; }
+.consultation-picker { display: grid; gap: 4px; margin-bottom: 8px; }
+.consultation-picker select { min-width: 0; }
+.consultation-facts { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
+.consultation-facts div { flex: 1 1 auto; }
+.consultation-facts dt { font-size: 0.75rem; color: #526176; }
+.consultation-facts dd { margin: 2px 0 0; font-weight: 650; }
+.consultation-tabs { display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid #dce1e8; padding-bottom: 6px; margin-bottom: 9px; }
+.consultation-tabs button { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 6px 9px; border-radius: 6px; background: transparent; color: #182433; }
+.consultation-tabs button[aria-pressed="true"] { background: #e5defa; color: #302071; font-weight: 700; }
+.consultation-overview { display: grid; gap: 8px; }
+.consultation-overview section { padding: 8px 10px; border: 1px solid #dce1e8; border-radius: 8px; }
+.consultation-overview h3 { display: flex; align-items: center; gap: 6px; margin: 0; }
+.consultation-overview h3 svg { color: #50419a; }
+.consultation-overview p { margin: 4px 0; }
+.consultation-overview ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.consultation-overview li a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .consultation { grid-template-columns: minmax(0, 1fr); }
+  .consultation-person { min-height: 165px; }
+}
+.ringtone-settings { margin-top: 12px; max-width: 580px; }
+.ringtone-settings form + form { border-top: 1px solid #dce1e8; padding-top: 10px; }

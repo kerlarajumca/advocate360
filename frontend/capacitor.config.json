@@ -1,0 +1,10 @@
+{
+  "appId": "com.rapidtechnologies.advocate360.client",
+  "appName": "Advocate 360",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

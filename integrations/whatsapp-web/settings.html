@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Advocate 360 WhatsApp import</title>
+<body style="min-width:270px">
+  <h1 style="font-size:1rem">Advocate 360 WhatsApp import</h1>
+  <form>
+    <label>Local import token <input id="token" type="password" autocomplete="off" required pattern="[a-fA-F0-9]{64}"></label>
+    <button type="submit">Enable import</button>
+    <button type="button" id="stop">Pause</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p>Keep the client’s chat open in WhatsApp Web. Incoming text visible after the chat loads is checked against your cases.</p>
+  <script src="settings.js"></script>
+</body>
+</html>

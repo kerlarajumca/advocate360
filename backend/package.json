@@ -1,0 +1,25 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --env-file=.env --watch server.js",
+    "dev:demo": "node --env-file-if-exists=.env --watch server.js --demo-login",
+    "start": "node server.js",
+    "migrate:courts": "node --env-file-if-exists=.env migrate-courts.js",
+    "migrate:case-types": "node --env-file-if-exists=.env migrate-courts.js --case-types",
+    "seed:demo-case": "node --env-file-if-exists=.env seed-demo-case.js && npm run migrate:workspace",
+    "migrate:templates": "node --env-file-if-exists=.env migrate-templates.js",
+    "migrate:workspace": "node --env-file-if-exists=.env migrate-workspace.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

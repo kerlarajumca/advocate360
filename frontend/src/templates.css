@@ -1,0 +1,32 @@
+.template-workspace { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 8px; margin-top: 12px; align-items: start; }
+.template-list { display: grid; gap: 3px; padding: 7px; }
+.template-list h2 { padding: 3px 5px; font-size: 0.9375rem; }
+.template-list button { padding: 6px; border: 0; border-radius: 5px; background: transparent; text-align: left; color: #183352; font-size: 0.875rem; }
+.template-list button:hover, .template-list button[aria-pressed="true"] { background: #e5eef9; color: #0e2a4d; }
+.template-toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 8px; border-block: 1px solid #dce1e8; background: #f5f7fb; }
+.template-header-actions, .template-paper-control { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.template-paper-control { margin: 0; font-size: 0.8125rem; }
+.template-toolbar select, .template-paper-control select { max-width: 100%; border: 1px solid #a8b3c1; border-radius: 6px; padding: 3px 6px; background: white; color: inherit; font: inherit; font-size: 0.8125rem; }
+.template-toolbar .company-button { min-height: 28px; padding: 3px 6px; font-size: 0.8125rem; }
+.template-toolbar [aria-pressed="true"] { border-color: #5679a4; background: #dceafa; }
+.template-message { margin: 0; padding: 4px 8px; border-bottom: 1px solid #dce1e8; color: #43516a; font-size: 0.75rem; }
+.template-canvas { padding: clamp(6px, 1vw, 12px); background: #e9edf3; }
+.template-sheet { display: flex; flex-direction: column; max-width: 100%; margin: 0 auto; background: #fff; border: 1px solid #d5dce6; }
+.template-paper { flex: 1; padding: clamp(12px, 3vw, 32px); color: #172033; font: 1rem/1.55 Georgia, serif; overflow-wrap: anywhere; }
+.template-paper :is(p, ul, ol) { margin: 0 0 7px; }
+.template-paper h1 { margin: 10px 0; font-size: 1.5625rem; }
+.template-paper h2 { margin: 8px 0 3px; font-size: 1.125rem; }
+.template-paper img { max-width: 100%; height: auto; }
+.template-paper .tableWrapper { overflow-x: auto; }
+.template-paper table { width: 100%; table-layout: fixed; }
+.template-paper :is(th, td) { position: relative; min-width: 48px; vertical-align: top; border: 1px solid #97a7bb; color: inherit; }
+.template-paper th { background: #e7edf5; }
+.template-paper .selectedCell { background: #deebfa; }
+.template-paper .column-resize-handle { position: absolute; top: 0; right: -2px; bottom: 0; width: 4px; background: #547fb3; pointer-events: none; }
+.template-paper.resize-cursor { cursor: col-resize; }
+
+@media (max-width: 640px) {
+  .template-workspace { grid-template-columns: minmax(0, 1fr); }
+  .template-list { display: flex; flex-wrap: wrap; align-items: center; }
+  .template-list h2 { width: 100%; }
+}

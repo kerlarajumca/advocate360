@@ -1,0 +1,98 @@
+.document-review {
+  width: min(1250px, calc(100% - 24px));
+  height: min(90dvh, 950px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  color: #142b48;
+  box-shadow: 0 16px 48px #0b1d3940;
+  overflow: hidden;
+}
+.document-review[open] { display: flex; flex-direction: column; }
+.document-review.document-review-expanded { position: fixed; inset: 0; z-index: 100; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border-radius: 0; }
+.document-zoom-controls { display: inline-flex; align-items: center; gap: 4px; }
+.document-zoom-controls button { min-width: 32px; }
+.case-document-workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); align-items: start; gap: 12px; }
+.case-document-cards { display: grid; gap: 8px; min-width: 0; max-height: 72dvh; overflow-y: auto; padding: 2px 4px 4px 2px; }
+.case-document-card { min-width: 0; border: 1px solid #d7e2ef; border-radius: 9px; background: #fff; overflow: hidden; box-shadow: 0 2px 5px #102e4e12; }
+.case-document-card[data-previewing="true"] { border-color: #3980c3; box-shadow: inset 3px 0 #3980c3, 0 2px 5px #102e4e12; }
+.case-document-card[data-review-pending="true"] .card-body { background: #fff6dd; }
+.case-document-card .card-body { padding: 9px 10px; }
+.case-document-card .card-title { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: #143b65; font-size: .95rem; overflow-wrap: anywhere; }
+.case-document-card .card-title svg { flex: none; }
+.case-document-card-filename { overflow-wrap: anywhere; }
+.case-document-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 5px; color: #485f77; font-size: .78rem; }
+.case-document-version { padding: 2px 6px; border-radius: 12px; background: #e8f1fc; color: #214e7c; font-weight: 650; }
+.case-document-card-meta .case-document-review-badge { margin: 0; }
+.case-document-card .card-footer { flex-wrap: wrap; gap: 6px; padding: 0 10px 8px; background: #fff; }
+.case-document-card .card-footer .company-button { min-width: 36px; min-height: 36px; justify-content: center; }
+.case-document-card .card-footer a { text-decoration: none; }
+.case-document-card .case-version-button { min-width: 36px; background: #eaf3ff; border-color: #9bbde1; color: #174f86; }
+.case-document-card .case-version-button[aria-pressed="true"] { background: #19558e; border-color: #19558e; color: white; }
+.case-document-card .case-document-download-button { background: #e6f5ed; border-color: #91c6a7; color: #14623d; }
+.case-document-card .case-document-history-button { background: #f0ebfb; border-color: #baa9dc; color: #563288; }
+.case-document-card .case-document-analysis-button { background: #fff5db; border-color: #dcc084; color: #715010; }
+.case-document-card .case-document-delete-button { background: #fff0f1; border-color: #dda0a8; color: #972736; }
+.case-document-card .card-footer .company-button:hover:not(:disabled) { filter: brightness(.94); }
+.document-review-inline, .document-preview-empty { border: 1px solid #dce1e8; border-radius: 8px; background: white; }
+.document-preview-empty { padding: 12px; }
+.document-review-inline { display: flex; flex-direction: column; width: 100%; height: min(72dvh, 820px); min-height: 410px; box-shadow: none; container-type: inline-size; }
+.document-review-single { display: flex; flex: 1; min-height: 0; }
+.document-review-single > .document-original { flex: 1; }
+.pdf-book-stage .pdf-turning-sheet { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; max-width: none; max-height: none; visibility: hidden; pointer-events: none; backface-visibility: hidden; background: white; box-shadow: 4px 2px 15px #0b1d3950; }
+.pdf-book-stage :is(.review-surface,.pdf-page) { background: white; box-shadow: 0 2px 10px #0b1d3926; }
+@container (max-width: 720px) {
+  .document-review-inline .document-review-layout { display: flex; flex-direction: column; overflow: auto; }
+  .document-review-inline .document-original { flex: 0 0 max(360px, 52dvh); }
+  .document-review-inline .document-ai-review { flex: none; }
+}
+@media (max-width: 860px) {
+  .case-document-workspace { grid-template-columns: minmax(0, 1fr); }
+  .case-document-cards { max-height: 35dvh; }
+}
+.document-review::backdrop { background: #0b1d3980; }
+.document-review-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 8px 10px; border-bottom: 1px solid #dce1e8; overflow-wrap: anywhere; }
+.document-review-header a { text-decoration: none; }
+.document-review-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); flex: 1; min-height: 0; }
+.document-original, .document-ai-review { min-width: 0; min-height: 0; padding: 8px; }
+.document-original { display: flex; flex-direction: column; background: #eef2f7; border-right: 1px solid #dce1e8; }
+.document-ai-review { overflow: auto; background: white; }
+.document-review h3 { margin: 0 0 5px; font-size: 0.9375rem; }
+.document-review p { margin: 4px 0; }
+.document-review-note { color: #536177; font-size: 0.75rem; }
+.document-ai-text, .document-source-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.5; }
+.document-source-text { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 8px; background: white; font-family: inherit; }
+.document-image, .pdf-book-stage { flex: 1; min-height: 0; display: grid; place-items: safe center; overflow: auto; }
+.document-image, .pdf-book-stage { container-type: size; }
+.review-surface, .pdf-page { position: relative; }
+.document-image .review-surface, .pdf-book-stage :is(.review-surface,.pdf-page) {
+  width: calc(min(100cqw, 100cqh * var(--page-ratio)) * var(--document-zoom, 1));
+}
+.document-image img, .pdf-book-stage canvas { display: block; width: 100%; height: auto; }
+.pdf-book-stage canvas[hidden] { display: none; }
+.review-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.review-marks.drawing { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.review-mark-target { pointer-events: all; cursor: pointer; }
+.review-comment-pin { position: absolute; transform: translate(-50%, -50%); min-width: 24px; height: 24px; padding: 0 4px; border: 2px solid; border-radius: 20px; color: #102e4e; background: white; font-size: .75rem; font-weight: 700; }
+.review-comment-card { position: absolute; z-index: 2; right: 4px; width: min(270px, calc(100% - 8px)); padding: 7px; border: 1px solid #7d9bbc; border-radius: 7px; background: white; box-shadow: 0 3px 12px #102e4e40; }
+.review-comment-card label { margin: 0; font-size: .8rem; }
+.review-comment-card textarea { display: block; width: 100%; margin: 3px 0; font: inherit; }
+.review-comment-card select { text-transform: capitalize; }
+.review-pen-swatch { width: 22px; height: 22px; padding: 0; border: 1px solid #27476a; border-radius: 50%; }
+.review-pen-swatch[aria-pressed="true"] { outline: 2px solid #27476a; outline-offset: 2px; }
+.review-toolbar, .review-save { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.review-toolbar { margin: 4px 0; }
+.review-toolbar [aria-pressed="true"] { background: #dfebfa; border-color: #31577e; color: #142b48; }
+.review-save { justify-content: space-between; }
+.review-editor .tiptap { min-height: 10rem; border: 1px solid #c5ceda; border-radius: 5px; padding: 8px; overflow-wrap: anywhere; }
+.review-editor mark { background: #ffed76; color: inherit; }
+.review-point-list { margin-top: 10px; }
+.review-point { border-top: 1px solid #dce1e8; padding: 5px 0; }
+.review-point textarea { display: block; width: 100%; font: inherit; resize: vertical; }
+.pdf-book { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.pdf-book-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px 10px; padding-top: 6px; font-size: 0.8125rem; }
+
+@media (max-width: 680px) {
+  .document-review-layout { display: flex; flex-direction: column; overflow: auto; }
+  .document-original { flex: 0 0 50dvh; border-right: 0; border-bottom: 1px solid #dce1e8; }
+  .document-ai-review { flex: 0 0 auto; overflow: visible; }
+}

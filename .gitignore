@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+/.venv-transcribe/
+/backend/logins.txt
+/docs/Advocate_app_screens.pdf
+/docs/screens.docx
+/docs/~$*
+/frontend/frontend/
+/output/
+/sample.webm
+/tmp/
+/transcript-test/
