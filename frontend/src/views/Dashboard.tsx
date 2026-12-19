@@ -5,6 +5,7 @@ import { Users } from './Users';
 import { CaseWorkload } from './CaseWorkload';
 import { VoiceCallsPage } from './VoiceCallsPage';
 import { PageZoom } from './PageZoom';
+import { SidebarToggle, useSidebar } from './SidebarToggle';
 import { RingtoneSettings } from './RingtoneSettings';
 import { TextSizeSettings } from './TextSizeSettings';
 import { DashboardOverview } from './DashboardOverview';
@@ -22,6 +23,7 @@ type DashboardProps = {
 
 export function Dashboard({ email, signingOut, message, onSignOut, onEmailChange }: DashboardProps) {
   const [section, setSection] = useState(window.location.hash);
+  const sidebar = useSidebar();
   const isSettingsPage = section === '#settings';
   const isCompanyPage = section === '#company';
   const isCourtPage = section === '#court';
@@ -76,8 +78,8 @@ export function Dashboard({ email, signingOut, message, onSignOut, onEmailChange
           : { id: 'overview', group: 'Legal workspace', title: 'Dashboard', description: '' };
 
   return (
-    <div className="dashboard advocate-dashboard">
-      <aside className="dashboard-sidebar">
+    <div className="dashboard advocate-dashboard" data-sidebar-open={sidebar.open}>
+      <aside id="workspace-sidebar" className="dashboard-sidebar" hidden={!sidebar.open}>
         <a className="dashboard-brand" href="#overview"><span aria-hidden="true">⚖︎</span> Advocate 360</a>
         <nav aria-label="Workspace">
           <a className="dashboard-menu-link" href="#overview" aria-current={page.id === 'overview' ? 'page' : undefined}><MenuIcon name="home" /> Dashboard</a>
@@ -107,6 +109,7 @@ export function Dashboard({ email, signingOut, message, onSignOut, onEmailChange
 
       <main className="dashboard-main" id={page.id}>
         <div className="advocate-topbar">
+          <SidebarToggle {...sidebar} />
           <PageZoom />
           <details className="advocate-profile">
             <summary><span className="dashboard-avatar" aria-hidden="true">MA</span> Main Advocate <MenuIcon name="chevron" /></summary>

@@ -112,6 +112,26 @@ function caseDocumentController(model, analyzer) {
       const file = await model.file(request.params.caseId, request.params.id);
       return sendFile(response, file);
     },
+    async translate(request, response) {
+      const language = request.body?.language;
+      const original = request.body?.original === true;
+      if (!original && (typeof language !== 'string' || language.length > 60 || !/^[\p{L}][\p{L}\p{M} ()-]+$/u.test(language))) {
+        return response.status(400).json({ error: 'Choose a valid target language.' });
+      }
+      if (!analyzer.available) return response.status(503).json({ error: 'Document translation requires configured OpenAI access.' });
+      if (request.body?.consent !== true) return response.status(400).json({ error: 'Confirm sending the document to OpenAI.' });
+      const file = await model.file(request.params.caseId, request.params.id);
+      if (!file) return response.sendStatus(404);
+      if (!/^(application\/(pdf|vnd\.openxmlformats-officedocument\.wordprocessingml\.document)|text\/plain|image\/(png|jpeg|webp))$/.test(file.mimeType)
+        || file.data.length > 10 * 1024 * 1024) return response.status(400).json({ error: 'Use a PDF, DOCX, TXT, PNG, JPEG, or WebP file up to 10 MB.' });
+      try {
+        return response.json({ translation: await analyzer.translate(file, language, original) });
+      } catch {
+        return response.status(502).json({ error: original
+          ? 'The original text could not be extracted. For long documents, try a smaller file.'
+          : 'The translation could not be completed. For long documents, try a smaller file.' });
+      }
+    },
     async versions(request, response) {
       response.set('Cache-Control', 'no-store');
       return response.json({ entries: await model.versions(request.params.caseId, request.params.id) });

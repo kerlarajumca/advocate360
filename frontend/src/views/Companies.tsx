@@ -5,6 +5,7 @@ import { apiRequest } from '../api/client';
 import { importBrowserRecords } from '../api/legacy-import';
 
 const iconPaths = {
+  menu: 'M4 6h16M4 12h16M4 18h16',
   home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
   task: 'M5 4h14v16H5zM8 12l3 3 5-6',
   report: 'M4 4v16h16M8 16v-4m4 4V8m4 8V5',

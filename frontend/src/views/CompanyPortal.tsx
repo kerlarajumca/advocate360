@@ -5,6 +5,7 @@ import { IncomingBrowserCalls } from './OutgoingBrowserCall';
 import { VoiceCallsPage } from './VoiceCallsPage';
 import { CaseCallHistory } from './CaseCallHistory';
 import { PageZoom } from './PageZoom';
+import { SidebarToggle, useSidebar } from './SidebarToggle';
 import { MenuIcon } from './Companies';
 import { Cases } from './Cases';
 import { CreatedAt } from './CreatedAt';
@@ -65,6 +66,7 @@ export function CompanyPortal({ email, role, onSignOut, signingOut, message }: {
   email: string; role: 'company' | 'individual' | 'junior' | 'clerk'; onSignOut: () => Promise<void>; signingOut: boolean; message: string;
 }) {
   const company = role === 'company';
+  const sidebar = useSidebar();
   const staff = role === 'clerk' || role === 'junior';
   const caseTitle = company ? 'Company cases' : staff ? 'Assigned cases' : 'My cases';
   const accountLabel = { company: 'Company account', individual: 'Individual client', clerk: 'Clerk', junior: 'Junior Advocate' }[role];
@@ -150,8 +152,8 @@ export function CompanyPortal({ email, role, onSignOut, signingOut, message }: {
     })}</div>;
   }
 
-  return <div className="dashboard company-portal">
-    <aside className="dashboard-sidebar">
+  return <div className="dashboard company-portal" data-sidebar-open={sidebar.open}>
+    <aside id="workspace-sidebar" className="dashboard-sidebar" hidden={!sidebar.open}>
       <a className="dashboard-brand" href="#company-cases"><span aria-hidden="true">⚖︎</span> Advocate 360</a>
       <nav aria-label={staff ? 'Staff workspace' : 'Client workspace'}>
         <a className="dashboard-menu-link" href="#company-cases" aria-current={!showCalls && !showSettings ? 'page' : undefined}><MenuIcon name="cases" /> {caseTitle}</a>
@@ -164,7 +166,7 @@ export function CompanyPortal({ email, role, onSignOut, signingOut, message }: {
       </div>
     </aside>
     <main className="dashboard-main">
-      <div className="advocate-topbar"><PageZoom /></div>
+      <div className="advocate-topbar"><SidebarToggle {...sidebar} /><PageZoom /></div>
       {!staff && <IncomingBrowserCalls busyWithAnotherCall={Boolean(selectedCall || phoneCall)} onActiveChange={setReceivingVoiceCall} />}
       <header className="dashboard-header">
         <div>

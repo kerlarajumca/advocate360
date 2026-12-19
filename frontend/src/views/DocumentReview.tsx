@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { JSONContent } from '@tiptap/react';
 import { apiBlob, apiRequest, nativeClient } from '../api/client';
 import { ReviewMarks, markColor, penColors, type PenColor, type MarkKind, type ReviewMark } from './ReviewMarks';
+import { DocumentTranslation } from './DocumentTranslation';
 import './document-review.css';
 
 const PdfBook = lazy(() => import('./PdfBook'));
@@ -43,6 +44,13 @@ export function DocumentReview({ path, title, name, description, analysisStatus,
   const [exportError, setExportError] = useState('');
   const [zoomIndex, setZoomIndex] = useState(2);
   const [expanded, setExpanded] = useState(false);
+  const [translationOpen, setTranslationOpen] = useState(false);
+  const [pageText, setPageText] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{ text: string } | null>(null);
+  const selectPdfText = useCallback((text: string) => {
+    setSelection(text ? { text } : null);
+    if (text) setTranslationOpen(true);
+  }, []);
   const [imageAspect, setImageAspect] = useState(1);
   const visual = preview?.kind === 'pdf' || preview?.kind === 'image';
   const viewerStyle = { '--document-zoom': viewerZoomLevels[zoomIndex] / 100 } as CSSProperties;
@@ -238,6 +246,8 @@ export function DocumentReview({ path, title, name, description, analysisStatus,
           </div>}
           <button type="button" className="company-button" aria-pressed={expanded}
             onClick={() => setExpanded((current) => !current)}>{expanded ? 'Exit full screen' : 'Full screen'}</button>
+          {reviewPath && (visual || preview?.kind === 'text') && <button type="button" className="company-button"
+            aria-pressed={translationOpen} onClick={() => setTranslationOpen((current) => !current)}>Translate &amp; read</button>}
           {reviewPath && !editing && <button className="company-button" type="button" onClick={() => setEditing(true)}>Edit &amp; mark up</button>}
           {reviewPath && visual ? <>
             <button className="company-button" type="button" disabled={exporting} onClick={() => void exportMarked(true)}>Print marked</button>
@@ -247,7 +257,7 @@ export function DocumentReview({ path, title, name, description, analysisStatus,
         </div>
       </header>
       {exportError && <p role="alert" className="document-review-note">{exportError}</p>}
-      <div className={showAnalysis || editing ? 'document-review-layout' : 'document-review-single'}>
+      <div className={showAnalysis || editing || translationOpen ? 'document-review-layout' : 'document-review-single'}>
         <section className="document-original" aria-label="Original document">
           <h3>Original document</h3>
           {error && <p role="status">{error}</p>}
@@ -264,7 +274,9 @@ export function DocumentReview({ path, title, name, description, analysisStatus,
               className="review-pen-swatch" style={{ backgroundColor: swatch }} aria-label={`${color} pen`}
               title={color} aria-pressed={pen === color} onClick={() => setPen(color as PenColor)} />)}
           </div>}
-          {preview?.kind === 'pdf' && <Suspense fallback={<p role="status">Loading PDF viewer…</p>}><PdfBook source={preview.source} renderOverlay={saved ? overlay : undefined} /></Suspense>}
+          {preview?.kind === 'pdf' && <Suspense fallback={<p role="status">Loading PDF viewer…</p>}><PdfBook source={preview.source}
+            renderOverlay={saved ? overlay : undefined} onPageText={reviewPath ? setPageText : undefined}
+            onTextSelected={reviewPath ? selectPdfText : undefined} /></Suspense>}
           {preview?.kind === 'image' && <div className="document-image"><div className="review-surface" style={{ '--page-ratio': imageAspect } as CSSProperties}>
             <img src={preview.url} alt={name} onLoad={(event) => {
               const image = event.currentTarget;
@@ -277,7 +289,10 @@ export function DocumentReview({ path, title, name, description, analysisStatus,
           {preview?.kind === 'audio' && <audio controls src={preview.url} aria-label={name} />}
           {preview?.kind === 'video' && <video controls src={preview.url} aria-label={name} style={{ maxWidth: '100%' }} />}
         </section>
-        {editing ? <section className="document-ai-review" aria-label="Shared review">
+        {translationOpen && reviewPath && <DocumentTranslation path={reviewPath.replace(/\/review$/, '/translate')}
+          pageText={preview?.kind === 'pdf' ? pageText : undefined} selection={selection}
+          original={preview?.kind === 'text' ? preview.text : undefined} />}
+        {editing ? <section className="document-ai-review" aria-label="Shared review" hidden={translationOpen}>
           <div className="review-save">
             <h3>Shared review</h3>
             {saved && <button className="company-button" type="button" disabled={!dirty || saving}
@@ -321,7 +336,7 @@ export function DocumentReview({ path, title, name, description, analysisStatus,
               </div>)}
             </section>}
           </>}
-        </section> : showAnalysis && <section className="document-ai-review" aria-labelledby="document-ai-title">
+        </section> : showAnalysis && !translationOpen && <section className="document-ai-review" aria-labelledby="document-ai-title">
           <h3 id="document-ai-title">AI review</h3>
           {description ? (
             <><p className="document-review-note">Verify the extracted details against the original.</p><div className="document-ai-text">{description}</div></>

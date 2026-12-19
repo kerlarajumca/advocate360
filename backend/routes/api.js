@@ -207,6 +207,7 @@ function apiRoutes(pool, { demo, mainPasswordHash }) {
     documents.get('/', auth.requireCaseReader, document.validate, checkCaseScope, document.list);
     documents.post('/', auth.requireCaseReader, document.validate, checkCaseScope, uploadBody, document.upload);
     documents.get('/:id/download', auth.requireCaseReader, document.validate, checkCaseScope, document.download);
+    documents.post('/:id/translate', auth.requireCaseReader, document.validate, checkCaseScope, json({ limit: '1kb' }), document.translate);
     documents.get('/:id/versions', auth.requireCaseReader, document.validate, checkCaseScope, document.versions);
     documents.post('/:id/versions', auth.requireCaseReader, document.validate, checkCaseScope, uploadBody, document.addVersion);
     const review = documentReview(pool);

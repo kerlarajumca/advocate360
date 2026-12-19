@@ -1,4 +1,8 @@
 .dashboard { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100svh / var(--app-zoom, 1)); background: #f5f6f8; }
+.dashboard[data-sidebar-open="false"] { grid-template-columns: minmax(0, 1fr); }
+.dashboard[data-sidebar-open="false"] > .dashboard-main { max-width: none; min-width: 0; }
+.dashboard-sidebar[hidden] { display: none; }
+.dashboard-sidebar-toggle { margin-right: auto; }
 .dashboard-sidebar { display: flex; flex-direction: column; gap: 18px; padding: 14px 12px; background: #0c203b; color: #e5ecf5; }
 .dashboard-brand { display: flex; align-items: center; gap: 9px; color: white; text-decoration: none; font-size: 1.3125rem; font-weight: 750; }
 .dashboard-brand span { color: #efb45c; font-size: 1.875rem; }

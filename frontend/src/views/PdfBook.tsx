@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist';
+import { getDocument, GlobalWorkerOptions, TextLayer, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
-export default function PdfBook({ source, renderOverlay }: { source: Blob; renderOverlay?: (page: number) => ReactNode }) {
+export default function PdfBook({ source, renderOverlay, onPageText, onTextSelected }: {
+  source: Blob;
+  renderOverlay?: (page: number) => ReactNode;
+  onPageText?: (text: string | null) => void;
+  onTextSelected?: (text: string) => void;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const textOverlay = useRef<HTMLDivElement>(null);
   const turningSheet = useRef<HTMLCanvasElement>(null);
   const lastPage = useRef(0);
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
@@ -42,6 +48,8 @@ export default function PdfBook({ source, renderOverlay }: { source: Blob; rende
     if (!pdf) return;
     let canceled = false;
     let task: RenderTask | undefined;
+    let textLayer: TextLayer | undefined;
+    let resize: ResizeObserver | undefined;
     async function draw(document: PDFDocumentProxy) {
       try {
         const sheet = await document.getPage(page);
@@ -77,6 +85,26 @@ export default function PdfBook({ source, renderOverlay }: { source: Blob; rende
         setAspect(buffer.width / buffer.height);
         lastPage.current = page;
         setRendering(false);
+        const layer = textOverlay.current;
+        if (!layer || !onPageText) return;
+        let contents;
+        try {
+          contents = await sheet.getTextContent();
+        } catch {
+          if (!canceled) onPageText('');
+          return;
+        }
+        if (canceled) return;
+        onPageText(contents.items.map((item) => 'str' in item ? item.str + (item.hasEOL ? '\n' : ' ') : '').join('').trim());
+        layer.style.setProperty('--total-scale-factor', String(viewport.scale * viewport.userUnit));
+        textLayer = new TextLayer({ textContentSource: contents, container: layer, viewport });
+        function alignText() {
+          layer!.style.transform = `scale(${target!.clientWidth / viewport.width}, ${target!.clientHeight / viewport.height})`;
+        }
+        alignText();
+        resize = new ResizeObserver(alignText);
+        resize.observe(target);
+        await textLayer.render().catch(() => {});
       } catch {
         if (!canceled) {
           setError('This page could not be rendered. Try another page or download the PDF.');
@@ -85,16 +113,27 @@ export default function PdfBook({ source, renderOverlay }: { source: Blob; rende
       }
     }
     void draw(pdf);
-    return () => { canceled = true; task?.cancel(); };
-  }, [pdf, page]);
+    return () => { canceled = true; task?.cancel(); textLayer?.cancel(); resize?.disconnect(); textOverlay.current?.replaceChildren(); };
+  }, [pdf, page, onPageText]);
 
   function turn(amount: number) {
     if (!pdf || rendering) return;
     const next = page + amount;
     if (next < 1 || next > pdf.numPages) return;
     setError('');
+    onPageText?.(null);
+    onTextSelected?.('');
     setRendering(true);
     setPage(next);
+  }
+
+  function readSelection() {
+    const selection = window.getSelection();
+    const layer = textOverlay.current;
+    if (layer && selection?.anchorNode && selection.focusNode
+      && layer.contains(selection.anchorNode) && layer.contains(selection.focusNode)) {
+      onTextSelected?.(selection.toString().trim());
+    }
   }
 
   return (
@@ -110,6 +149,8 @@ export default function PdfBook({ source, renderOverlay }: { source: Blob; rende
         {!error && rendering && !lastPage.current && <p role="status">Opening PDF…</p>}
         <div className={renderOverlay ? 'review-surface' : 'pdf-page'} style={{ '--page-ratio': aspect } as CSSProperties}>
           <canvas ref={canvas} role="img" aria-label={`PDF page ${page}`} hidden={Boolean(error) || (rendering && !lastPage.current)} />
+          {onPageText && <div ref={textOverlay} className="pdf-selectable-text" aria-hidden="true"
+            hidden={rendering || Boolean(error)} onPointerUp={readSelection} onKeyUp={readSelection} />}
           {!error && !rendering && renderOverlay?.(page)}
           <canvas ref={turningSheet} className="pdf-turning-sheet" aria-hidden="true" />
         </div>
